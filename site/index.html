@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tong Jincheng Skill — Bản Việt | Quân sư tình yêu AI</title>
+<meta name="description" content="Bản Việt hóa của Tong Jincheng Skill: khung tư duy tình cảm của 'đại sư tình cảm' Tong Jincheng, dùng cho Claude Code và các AI agent. Trả lời tin nhắn, đọc tín hiệu, theo đuổi đúng cách.">
+<meta property="og:title" content="Tong Jincheng Skill — Bản Việt">
+<meta property="og:description" content="Đại sư tình cảm Tong Jincheng, bản Việt hóa. 5 mô hình tư duy, 9 nguyên tắc ra quyết định.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+<style>
+  :root{
+    --bg:#0b0b0f; --bg2:#12121a; --card:#16161f; --line:#26263a;
+    --txt:#eceaf5; --muted:#9b98b3; --red:#ff4d5e; --gold:#f5c451;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .glow{
+    position:absolute;inset:-20% -10% auto -10%;height:70vh;z-index:-1;
+    background:radial-gradient(60% 60% at 50% 0%,rgba(255,77,94,.22),transparent 70%),
+               radial-gradient(40% 40% at 80% 10%,rgba(245,196,81,.12),transparent 70%);
+    filter:blur(10px);
+  }
+  header{position:relative;padding:72px 0 48px;text-align:center}
+  .kicker{
+    display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);
+    padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.02)
+  }
+  h1{font-size:clamp(32px,6vw,58px);line-height:1.1;margin:18px 0 10px;letter-spacing:-.02em}
+  h1 .accent{background:linear-gradient(100deg,var(--red),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:680px;margin:0 auto;font-size:17px}
+  .quote{
+    margin:28px auto 0;max-width:640px;padding:16px 22px;border-left:3px solid var(--red);
+    background:linear-gradient(90deg,rgba(255,77,94,.08),transparent);text-align:left;
+    border-radius:0 12px 12px 0;color:#d9d6ea;font-style:italic
+  }
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;
+    font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--txt)
+  }
+  .btn:hover{text-decoration:none;border-color:#3a3a55}
+  .btn.primary{background:linear-gradient(100deg,var(--red),#ff7a4d);border:none;color:#fff;box-shadow:0 10px 30px rgba(255,77,94,.25)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--red);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 8px}
+  h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:720px;margin:0 0 26px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g2{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px
+  }
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .num{
+    display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;
+    background:rgba(255,77,94,.14);color:var(--red);font-weight:800;font-size:14px;margin-bottom:12px
+  }
+  .qa{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+  .msg{max-width:86%;padding:13px 17px;border-radius:16px;font-size:15px;white-space:pre-line}
+  .me{align-self:flex-end;background:#1e2a3a;border:1px solid #2b3b52;border-bottom-right-radius:4px}
+  .him{align-self:flex-start;background:linear-gradient(180deg,#22141a,#1a1014);border:1px solid #3a2028;border-bottom-left-radius:4px}
+  .him b{color:var(--gold)}
+  .name{font-size:12px;color:var(--muted);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+  code,pre{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+  pre{
+    background:#0a0a10;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+    overflow:auto;font-size:13.5px;color:#cfd0e6;margin:0
+  }
+  .install{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+  .install pre{flex:1;min-width:260px}
+  .copy{white-space:nowrap}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+  .steps li{position:relative;padding-left:44px;color:var(--muted)}
+  .steps li::before{
+    counter-increment:s;content:counter(s);position:absolute;left:0;top:0;
+    width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(245,196,81,.12);color:var(--gold);font-weight:700;font-size:13px;border:1px solid rgba(245,196,81,.25)
+  }
+  .steps b{color:var(--txt)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  td:first-child{color:var(--txt);width:46%}
+  .tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+  .warn{border-left:3px solid var(--gold);padding-left:16px;color:#d8d5e8;margin-top:22px}
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .small{font-size:13px;color:#7d7a93}
+  .top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+       background:var(--card);border:1px solid var(--line);color:var(--txt);z-index:9}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="wrap">
+  <span class="kicker">Bản Việt hóa · MIT · Fork</span>
+  <h1>Tong Jincheng <span class="accent">Skill</span></h1>
+  <p class="sub">Khung tư duy tình cảm của “đại sư tình cảm” Tong Jincheng — để AI giúp bạn trả lời tin nhắn, đọc tín hiệu và nhìn thấu quan hệ, thay vì đoán mò.</p>
+  <div class="quote">“Chân thành mới là chiêu thức cao cấp nhất. Chân thành thì chưa chắc bạn có được tình yêu, nhưng không chân thành thì nhất định bạn sẽ mất tình yêu.”</div>
+  <div class="cta">
+    <a class="btn primary" href="#cai-dat">Cài đặt ngay</a>
+    <a class="btn" href="https://github.com/shirmtry/tong-jincheng-skill-vi" target="_blank" rel="noopener">Xem repo fork ↗</a>
+    <a class="btn" href="https://github.com/hotcoffeeshake/tong-jincheng-skill" target="_blank" rel="noopener">Bản gốc ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="giai-quyet">
+    <p class="eyebrow">Nó giúp được gì</p>
+    <h2>Những câu hỏi ai cũng từng hỏi</h2>
+    <p class="lead">Cài skill xong, quăng đúng tình huống của bạn vào. Không phải “thần chú”, mà là khung phân tích: đang ở giai đoạn nào, tín hiệu gì, nên làm gì tiếp.</p>
+    <div class="grid g3">
+      <div class="card"><div class="num">01</div><h3>“Haha”, “ừ”, “ờ” thì trả lời sao?</h3><p>Xem cô ấy đang cho qua hay đang chờ bạn nối tiếp, rồi đưa câu gửi được luôn — không cần nghĩ 20 phút.</p></div>
+      <div class="card"><div class="num">02</div><h3>Cô ấy có thích mình không?</h3><p>Nóng lạnh thất thường, rep chậm, đã đọc không trả lời… đọc tín hiệu theo hướng thẳng: không chắc tức là không thích.</p></div>
+      <div class="card"><div class="num">03</div><h3>Theo đuổi / mở lời thế nào?</h3><p>Hấp dẫn thay vì lấy lòng. Cho đối phương một “bậc thang” để họ tự đồng ý, thay vì đẩy họ vào thế phải từ chối.</p></div>
+      <div class="card"><div class="num">04</div><h3>Có nên “thử” người yêu?</h3><p>Bản tính con người không chịu nổi thử thách. Nói thẳng nhu cầu luôn rẻ hơn một ván cược.</p></div>
+      <div class="card"><div class="num">05</div><h3>Bận sự nghiệp, sợ mất người yêu</h3><p>Không có cân bằng, chỉ có chọn. Nhưng phải cho đối phương thời gian và lời hứa chắc chắn.</p></div>
+      <div class="card"><div class="num">06</div><h3>Hết chủ đề để nói</h3><p>Đừng cố “hay”, hãy cụ thể: hỏi về một việc, chia sẻ một chuyện, rồi mới mở rộng.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="mo-hinh">
+    <p class="eyebrow">Anh ấy chưng cất được gì</p>
+    <h2>5 mô hình tư duy cốt lõi</h2>
+    <p class="lead">Không phải đọc lại câu nói. Đây là 5 khung nhận thức được rút ra từ khoảng 200.000 chữ tư liệu gốc, dùng để phân tích tình huống mới.</p>
+    <div class="grid g2">
+      <div class="card"><h3>1. Hấp dẫn &gt; Lấy lòng</h3><p>Không ai yêu bạn chỉ vì bạn yêu họ. Người ta yêu bạn vì bạn khiến họ bị hấp dẫn. Câu hỏi đúng là “mình có gì đáng để người ta đến gần”, không phải “làm sao lấy lòng nhiều hơn”.</p></div>
+      <div class="card"><h3>2. Cho người ta bậc thang</h3><p>Người ta không phải không muốn làm, mà cần một lý do để tự thuyết phục. Việc của bạn là đưa lý do đó — đủ thể diện để họ không thấy mình đang “dễ dãi”.</p></div>
+      <div class="card"><h3>3. Không thử thách bản tính</h3><p>Bản tính con người không chịu nổi thử thách. Bạn bày bẫy, họ thất bại thì quan hệ vỡ; bản thân việc thử mới là rủi ro lớn nhất.</p></div>
+      <div class="card"><h3>4. Khoe khoang là phơi bày bất an</h3><p>Thiếu gì càng khoe nấy. Khi ai đó nhấn đi nhấn lại một đặc điểm, thường đó là thứ họ sợ mình thiếu nhất.</p></div>
+      <div class="card"><h3>5. Trước và sau thành công là hai thế giới</h3><p>Thành công rồi quanh bạn toàn người tốt; không tiền cũng toàn “người tốt”. Không phải bi quan — là để bạn tỉnh táo và biết ai thật lòng.</p></div>
+      <div class="card"><h3>9 nguyên tắc ra quyết định</h3><p>Không chắc tức là không thích · bế tắc thì đọc sách/tập gym, không rượu · muốn gặp ai thì nói thẳng, cho thời gian chuẩn bị · giận là bất lực, nghĩ cách giải quyết.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="vi-du">
+    <p class="eyebrow">Nói chuyện thật</p>
+    <h2>Ví dụ: cùng một tin nhắn, khác cách nhìn</h2>
+    <p class="lead">Đây là kiểu trả lời bạn nhận được sau khi kích hoạt skill. Ngắn, thẳng, kết luận trước, không vuốt ve.</p>
+    <div class="qa">
+      <div class="msg me"><span class="name">Bạn</span>Tôi thích một cô gái, cô ấy lúc tốt lúc không, có lúc nói chuyện rất vui, có lúc lại không trả lời. Tôi không biết cô ấy có thích tôi không.</div>
+      <div class="msg him"><span class="name">Tong Jincheng</span>Tôi chỉ nói một câu, bạn nghe kỹ — nếu bạn không chắc cô ấy có thích bạn không, thì là cô ấy không thích bạn.
+
+Người thật sự thích bạn, bạn sẽ không có câu hỏi này.
+
+Cô ấy nóng lạnh thất thường không phải vì cô ấy phức tạp, mà vì với cô ấy bạn không quan trọng. Việc quan trọng người ta không làm vậy, biết không?
+
+Đừng vật vã nữa, bro. Đi làm đầy mình lên. <b>Bạn nở hoa, bướm tự đến.</b></div>
+      <div class="msg me"><span class="name">Bạn</span>Tôi muốn thử bạn trai, cố ý không liên lạc xem anh ấy có chủ động tìm tôi không.</div>
+      <div class="msg him"><span class="name">Tong Jincheng</span>Bản tính con người không chịu nổi thử thách.
+
+Anh ấy chủ động tìm bạn: bạn nhận được kết quả đã bị thử, không phải tình cảm thật. Anh ấy không tìm: quan hệ vỡ. Bạn tự tay đặt quan hệ vào chỗ dễ gãy nhất.
+
+Vấn đề thật của bạn không phải anh ấy không để tâm, mà là bạn chưa nói thẳng nhu cầu của mình.
+
+“Anh ơi, em muốn anh liên lạc với em nhiều hơn, điều đó quan trọng với em” — câu này đã nói chưa? Chưa nói thì đừng thử. <b>Nói thẳng mới là đường đúng.</b></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="cai-dat">
+    <p class="eyebrow">Cài đặt</p>
+    <h2>3 bước, khoảng 1 phút</h2>
+    <p class="lead">Dành cho Claude Code hoặc agent hỗ trợ chuẩn skill. Không cần clone, không cần build.</p>
+    <div class="install">
+      <pre id="cmd">npx skills add shirmtry/tong-jincheng-skill-vi</pre>
+      <button class="btn copy" id="copyBtn" type="button">Copy</button>
+    </div>
+    <ol class="steps">
+      <li><b>Cài skill</b> bằng lệnh trên (hoặc copy file <code>SKILL.md</code> vào thư mục skills của Claude Code).</li>
+      <li><b>Kích hoạt</b> bằng một trong các cụm: “Tong Jincheng”, “Đại sư tình cảm”, “Theo cách Tong Jincheng”, “Góc nhìn Tong Jincheng”.</li>
+      <li><b>Hỏi thẳng</b> tình huống thật của bạn — càng cụ thể, câu trả lời càng sát.</li>
+    </ol>
+    <div class="warn">Lưu ý: đây là bản Việt hóa không chính thức. Nếu bạn cần đúng nguyên bản tiếng Trung, dùng repo gốc. Giấy phép MIT được giữ nguyên.</div>
+  </section>
+
+  <section class="wrap" id="gioi-han">
+    <p class="eyebrow">Trung thực</p>
+    <h2>Nó không làm được gì</h2>
+    <table>
+      <thead><tr><th>Chiều</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>Quyết định kinh doanh</td><td>Tư liệu gần như toàn nội dung tình cảm; dữ liệu thương mại điện tử/khởi nghiệp rất thiếu.</td></tr>
+        <tr><td>Thay thế con người thật</td><td>Trạng thái hiện tại, suy nghĩ mới nhất, tính cách riêng tư không thể sao chép.</td></tr>
+        <tr><td>Diễn biến mới sau 2025</td><td>Giới hạn truy cập mạng, thông tin mới nhất có thể thiếu.</td></tr>
+        <tr><td>Chi tiết đời tư</td><td>Những gì anh ấy chưa từng nói công khai thì skill chỉ suy luận, không bịa.</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:22px">Một skill không nói cho bạn biết nó giới hạn ở đâu thì không đáng tin.</p>
+    <div>
+      <span class="tag">MIT License</span>
+      <span class="tag">Claude Code Skill</span>
+      <span class="tag">Tiếng Việt</span>
+      <span class="tag">Không PUA</span>
+      <span class="tag">Chân thành</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div><strong>Tong Jincheng Skill — Bản Việt</strong></div>
+      <div class="small">Fork từ <a href="https://github.com/hotcoffeeshake/tong-jincheng-skill" target="_blank" rel="noopener">hotcoffeeshake/tong-jincheng-skill</a> · Việt hóa bởi <a href="https://github.com/shirmtry" target="_blank" rel="noopener">shirmtry</a></div>
+    </div>
+    <div class="small">MIT License © hotcoffeeshake · Nội dung dịch không thay đổi điều khoản giấy phép.</div>
+  </div>
+</footer>
+
+<a class="top" href="#" aria-label="Lên đầu trang">↑</a>
+<script>
+  const btn = document.getElementById('copyBtn');
+  const cmd = document.getElementById('cmd');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cmd.textContent.trim());
+      btn.textContent = 'Đã copy ✓';
+      setTimeout(() => btn.textContent = 'Copy', 1600);
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(cmd);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Chọn & Ctrl+C';
+    }
+  });
+</script>
+</body>
+</html>
